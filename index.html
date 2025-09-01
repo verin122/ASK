@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do You Like Me?</title>
+  <style>
+    body {
+      display: flex;
+      height: 100vh;
+      margin: 0;
+      align-items: center;
+      justify-content: center;
+      background: #f0f8ff;
+      font-family: Arial, sans-serif;
+    }
+    .container { text-align: center; }
+    button {
+      font-size: 1.2rem;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      position: relative;
+    }
+    .no-btn { background: #e74c3c; color: white; }
+    .yes-btn { background: #4CAF50; color: white; }
+    .message {
+      margin-top: 30px;
+      font-size: 1.4rem;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .message.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Do you like me?❤</h1>
+    <button class="yes-btn" id="yesBtn">Yes</button>
+    <button class="no-btn" id="noBtn">No</button>
+    <div class="message" id="message">I knew it!</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseenter', () => {
+      // Move button to a random position within the viewport
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    });
+
+    document.getElementById('yesBtn').addEventListener('click', () => {
+      const msg = document.getElementById('message');
+      msg.textContent = "I knew it!";
+      msg.classList.add('show');
+
+      // Send WhatsApp message
+      const whatsappNumber = "237683721313";
+      const whatsappMessage = encodeURIComponent("I'm so happy! The answer was YES - I knew it! ❤️");
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+      
+      // Open WhatsApp in a new tab/window
+      window.open(whatsappUrl, '_blank');
+      
+      // Show confirmation
+      setTimeout(() => {
+        alert("I knew it! Message sent to WhatsApp!");
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
+```
